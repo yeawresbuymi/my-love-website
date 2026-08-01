@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>💕 Surprise For You 💕</title>
+
+<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Kanit',sans-serif;
+}
+
+body{
+
+height:100vh;
+overflow:hidden;
+
+background:linear-gradient(135deg,#ffd6ea,#ffe8f4,#fff7fb);
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+position:relative;
+
+}
+
+.card{
+
+width:700px;
+max-width:90%;
+
+background:rgba(255,255,255,.7);
+
+backdrop-filter:blur(18px);
+
+padding:45px;
+
+border-radius:35px;
+
+box-shadow:0 20px 40px rgba(255,105,180,.25);
+
+text-align:center;
+
+animation:fade 1.5s;
+
+z-index:5;
+
+}
+
+@keyframes fade{
+
+from{
+opacity:0;
+transform:translateY(40px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+h1{
+
+font-size:52px;
+color:#ff4d88;
+
+margin-bottom:15px;
+
+}
+
+h2{
+
+color:#ff7ca9;
+margin-bottom:20px;
+
+}
+
+p{
+
+font-size:20px;
+color:#666;
+line-height:1.8;
+
+}
+
+button{
+
+margin-top:35px;
+
+padding:18px 45px;
+
+border:none;
+
+border-radius:40px;
+
+background:#ff5d9f;
+
+font-size:22px;
+
+color:white;
+
+cursor:pointer;
+
+transition:.3s;
+
+box-shadow:0 8px 25px rgba(255,105,180,.4);
+
+}
+
+button:hover{
+
+transform:scale(1.08);
+
+background:#ff3b85;
+
+}
+
+.heart{
+
+position:absolute;
+
+color:#ff80ab;
+
+animation:float linear infinite;
+
+opacity:.75;
+
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(110vh) scale(.5);
+}
+
+100%{
+transform:translateY(-20vh) scale(1.6);
+}
+
+}
+
+.star{
+
+position:absolute;
+
+font-size:18px;
+
+animation:twinkle 2s infinite;
+
+}
+
+@keyframes twinkle{
+
+0%,100%{
+
+opacity:.3;
+
+transform:scale(.8);
+
+}
+
+50%{
+
+opacity:1;
+
+transform:scale(1.4);
+
+}
+
+}
+
+.footer{
+
+position:absolute;
+
+bottom:18px;
+
+color:#ff77a8;
+
+font-size:15px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>💕</h1>
+
+<h2>ถึงคนที่พิเศษที่สุด</h2>
+
+<p>
+
+เว็บไซต์นี้...
+
+เราตั้งใจทำขึ้นมาเพื่อเธอคนเดียว 💕
+
+<br><br>
+
+ข้างในเต็มไปด้วย
+
+ความทรงจำ
+
+รอยยิ้ม
+
+และความรู้สึกดี ๆ
+
+ที่อยากส่งให้เธอ
+
+<br><br>
+
+พร้อมหรือยัง...
+
+ที่จะเปิดเซอร์ไพรส์นี้ไปด้วยกัน 🌷
+
+</p>
+
+<button onclick="nextPage()">
+
+💌 เริ่มเซอร์ไพรส์
+
+</button>
+
+</div>
+
+<div class="footer">
+
+Made with ❤️ Just For You
+
+</div>
+
+<script>
+
+function nextPage(){
+
+window.location.href="letter.html";
+
+}
+
+function createHeart(){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="❤";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(20+Math.random()*30)+"px";
+
+heart.style.animationDuration=(4+Math.random()*5)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+
+heart.remove();
+
+},9000);
+
+}
+
+setInterval(createHeart,250);
+
+for(let i=0;i<40;i++){
+
+let star=document.createElement("div");
+
+star.className="star";
+
+star.innerHTML=" 💗";
+
+star.style.left=Math.random()*100+"vw";
+
+star.style.top=Math.random()*100+"vh";
+
+star.style.animationDelay=Math.random()*2+"s";
+
+document.body.appendChild(star);
+
+}
+
+</script>
+
+</body>
+</html>

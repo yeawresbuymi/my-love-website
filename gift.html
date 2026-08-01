@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>🎁 ของขวัญสำหรับเธอ</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Kanit',sans-serif;
+}
+
+body{
+
+height:100vh;
+
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+
+overflow:hidden;
+
+background:linear-gradient(135deg,#ffdbe9,#fff4fa,#ffffff);
+
+}
+
+h1{
+
+color:#ff4d8d;
+
+margin-bottom:20px;
+
+font-size:42px;
+
+}
+
+p{
+
+font-size:20px;
+
+color:#666;
+
+margin-bottom:30px;
+
+}
+
+.gift{
+
+font-size:170px;
+
+cursor:pointer;
+
+transition:.5s;
+
+animation:bounce 2s infinite;
+
+user-select:none;
+
+}
+
+.gift:hover{
+
+transform:scale(1.1);
+
+}
+
+@keyframes bounce{
+
+0%,100%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-15px);
+
+}
+
+}
+
+#message{
+
+display:none;
+
+margin-top:30px;
+
+font-size:28px;
+
+color:#ff4d8d;
+
+font-weight:bold;
+
+text-align:center;
+
+line-height:1.8;
+
+animation:fade 1s;
+
+}
+
+@keyframes fade{
+
+from{
+
+opacity:0;
+
+transform:scale(.8);
+
+}
+
+to{
+
+opacity:1;
+
+transform:scale(1);
+
+}
+
+}
+
+button{
+
+display:none;
+
+margin-top:35px;
+
+padding:18px 45px;
+
+border:none;
+
+border-radius:40px;
+
+background:#ff4d8d;
+
+color:white;
+
+font-size:22px;
+
+cursor:pointer;
+
+}
+
+button:hover{
+
+background:#ff2f79;
+
+}
+
+.heart{
+
+position:absolute;
+
+animation:float linear infinite;
+
+pointer-events:none;
+
+}
+
+@keyframes float{
+
+from{
+
+transform:translateY(110vh);
+
+opacity:0;
+
+}
+
+20%{
+
+opacity:1;
+
+}
+
+to{
+
+transform:translateY(-20vh);
+
+opacity:0;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🎁 ของขวัญสำหรับเธอ</h1>
+
+<p>กดที่กล่องของขวัญเพื่อเปิดนะ 💝</p>
+
+<div class="gift" onclick="openGift()">
+
+🎁
+
+</div>
+
+<div id="message">
+
+🎉 เซอร์ไพรส์!! 🎉
+
+<br><br>
+
+ของขวัญที่ดีที่สุดสำหรับพี่
+
+ก็คือ "เด่กน้อยคนนี้นะค่ะ"
+
+👩‍❤️‍👩👭🌷
+
+</div>
+
+<button id="next" onclick="nextPage()">
+
+🌷 ไปหน้าสุดท้าย
+
+</button>
+
+<script>
+
+function openGift(){
+
+document.querySelector(".gift").innerHTML="🎉";
+
+document.getElementById("message").style.display="block";
+
+document.getElementById("next").style.display="inline-block";
+
+for(let i=0;i<150;i++){
+
+setTimeout(createHeart,i*30);
+
+}
+
+}
+
+function createHeart(){
+
+let h=document.createElement("div");
+
+h.className="heart";
+
+const emoji=["💝","💕","🌷","🦋","✨","🎉"];
+
+h.innerHTML=emoji[Math.floor(Math.random()*emoji.length)];
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.fontSize=(20+Math.random()*30)+"px";
+
+h.style.animationDuration=(3+Math.random()*4)+"s";
+
+document.body.appendChild(h);
+
+setTimeout(()=>{
+
+h.remove();
+
+},7000);
+
+}
+
+function nextPage(){
+
+window.location.href="ending.html";
+
+}
+
+setInterval(createHeart,400);
+
+</script>
+
+</body>
+</html>

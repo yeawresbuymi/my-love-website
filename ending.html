@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>❤️ Forever ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Kanit',sans-serif;
+}
+
+body{
+
+height:100vh;
+overflow:hidden;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+background:linear-gradient(135deg,#ffcadf,#ffeaf4,#fff);
+
+position:relative;
+
+}
+
+.card{
+
+width:850px;
+max-width:92%;
+
+background:rgba(255,255,255,.75);
+
+backdrop-filter:blur(18px);
+
+padding:50px;
+
+border-radius:30px;
+
+text-align:center;
+
+box-shadow:0 20px 45px rgba(255,105,180,.25);
+
+z-index:10;
+
+animation:fade 2s;
+
+}
+
+@keyframes fade{
+
+from{
+
+opacity:0;
+transform:scale(.8);
+
+}
+
+to{
+
+opacity:1;
+transform:scale(1);
+
+}
+
+}
+
+h1{
+
+font-size:55px;
+color:#ff4d8d;
+
+margin-bottom:20px;
+
+}
+
+p{
+
+font-size:24px;
+
+line-height:2;
+
+color:#555;
+
+}
+
+button{
+
+margin-top:40px;
+
+padding:18px 45px;
+
+font-size:22px;
+
+border:none;
+
+border-radius:40px;
+
+background:#ff4d8d;
+
+color:white;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+button:hover{
+
+transform:scale(1.08);
+
+background:#ff2f79;
+
+}
+
+.item{
+
+position:absolute;
+
+pointer-events:none;
+
+animation:float linear infinite;
+
+}
+
+@keyframes float{
+
+0%{
+
+transform:translateY(110vh) rotate(0deg);
+
+opacity:0;
+
+}
+
+20%{
+
+opacity:1;
+
+}
+
+100%{
+
+transform:translateY(-20vh) rotate(360deg);
+
+opacity:0;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>💕 รักเธอที่สุด 💕</h1>
+
+<p>
+
+ขอบคุณที่เข้ามาเป็นส่วนหนึ่งของชีวิตพี่นะค่ะ
+
+<br><br>
+
+ไม่ว่าจะผ่านไปกี่วัน
+
+พี่ก็ยังเลือกเด่กน้อยคนนี้เหมือนเดิม 💕
+
+<br><br>
+
+หวังว่าเว็บไซต์เล็ก ๆ นี้
+
+จะทำให้เด่กยิ้มได้
+
+และรู้ว่า...
+
+<strong>เด่กมีความหมายกับพี่มากแค่ไหน</strong>
+
+<br><br>
+
+🌷 รักเเฟนเสมอนะค่ะ 🌷
+
+</p>
+
+<button onclick="restart()">
+
+🔄 ดูเซอร์ไพรส์อีกครั้ง
+
+</button>
+
+</div>
+
+<script>
+
+function restart(){
+
+window.location.href="index.html";
+
+}
+
+const emoji=[
+"💝","💕","🌷","🌸","✨","🎉","🎈","💗"
+];
+
+function create(){
+
+let e=document.createElement("div");
+
+e.className="item";
+
+e.innerHTML=emoji[Math.floor(Math.random()*emoji.length)];
+
+e.style.left=Math.random()*100+"vw";
+
+e.style.fontSize=(20+Math.random()*35)+"px";
+
+e.style.animationDuration=(4+Math.random()*5)+"s";
+
+document.body.appendChild(e);
+
+setTimeout(()=>{
+
+e.remove();
+
+},9000);
+
+}
+
+setInterval(create,180);
+
+for(let i=0;i<60;i++){
+
+setTimeout(create,i*100);
+
+}
+
+</script>
+
+</body>
+</html>

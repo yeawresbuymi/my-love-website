@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📸 ความทรงจำของเรา</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Kanit',sans-serif;
+}
+
+body{
+
+background:linear-gradient(135deg,#ffe8f2,#fff8fc,#fff0f6);
+
+overflow-x:hidden;
+min-height:100vh;
+
+}
+
+h1{
+
+text-align:center;
+padding-top:40px;
+color:#ff4d8d;
+font-size:42px;
+
+}
+
+.subtitle{
+
+text-align:center;
+color:#888;
+margin-top:10px;
+font-size:20px;
+
+}
+
+.gallery{
+
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:35px;
+
+padding:60px;
+
+}
+
+.photo{
+
+background:white;
+
+padding:15px;
+
+border-radius:15px;
+
+width:240px;
+
+box-shadow:0 10px 25px rgba(255,105,180,.2);
+
+transition:.4s;
+
+cursor:pointer;
+
+transform:rotate(-3deg);
+
+}
+
+.photo:nth-child(even){
+
+transform:rotate(3deg);
+
+}
+
+.photo:hover{
+
+transform:scale(1.08) rotate(0deg);
+
+}
+
+.photo img{
+
+width:100%;
+height:260px;
+
+object-fit:cover;
+
+border-radius:10px;
+
+}
+
+.photo p{
+
+margin-top:12px;
+text-align:center;
+color:#666;
+
+}
+
+button{
+
+display:block;
+
+margin:50px auto;
+
+padding:18px 45px;
+
+font-size:20px;
+
+border:none;
+
+border-radius:40px;
+
+background:#ff5d99;
+
+color:white;
+
+cursor:pointer;
+
+}
+
+button:hover{
+
+background:#ff3c84;
+
+}
+
+.preview{
+
+display:none;
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:rgba(0,0,0,.8);
+
+justify-content:center;
+align-items:center;
+
+z-index:100;
+
+}
+
+.preview img{
+
+max-width:80%;
+max-height:80%;
+
+border-radius:20px;
+
+border:8px solid white;
+
+}
+
+.heart{
+
+position:fixed;
+
+color:#ff7eb0;
+
+animation:float linear infinite;
+
+pointer-events:none;
+
+}
+
+@keyframes float{
+
+from{
+
+transform:translateY(110vh);
+
+}
+
+to{
+
+transform:translateY(-20vh);
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>📸 ความทรงจำของเรา</h1>
+
+<div class="subtitle">
+
+ทุกช่วงเวลาที่มีเธออยู่ด้วย คือช่วงเวลาที่มีความหมาย ❤️
+
+</div>
+
+<div class="gallery">
+
+<div class="photo">
+<img src="images.html/photo1.jpg" onclick="show(this.src)">
+<p>🌅 วันที่ไปทะเลด้วยกัน</p>
+</div>
+
+<div class="photo">
+<img src="images.html/photo2.jpg" onclick="show(this.src)">
+<p>🏝 วันที่พี่เล่นทรายกับเด่กก</p>
+</div>
+
+<div class="photo">
+<img src="images.html/photo3.jpg" onclick="show(this.src)">
+<p>🌈 วันที่พาเด่กไปวันเกิดเพื่อนพี่</p>
+</div>
+
+<div class="photo">
+<img src="images.html/photo4.jpg" onclick="show(this.src)">
+<p>🍗 วันที่ไปกินข้าวด้วยกันน</p>
+</div>
+
+<div class="photo">
+<img src="images.html/photo5.jpg" onclick="show(this.src)">
+<p>👭 วันที่เราเดินกลับบ้านด้วยกัน</p>
+</div>
+
+<div class="photo">
+<img src="images.html/photo6.jpg" onclick="show(this.src)">
+<p>💕 วันที่มีความสุขม้ากๆ</p>
+</div>
+
+<div class="photo">
+<img src="images.html/photo7.jpg" onclick="show(this.src)">
+<p>🤒 วันที่เด่กไม่สบายและอยในอ้อมกอดพี่</p>
+</div>
+
+<div class="photo">
+<img src="images.html/photo8.jpg" onclick="show(this.src)">
+<p>🙇‍♀️ วันที่เด่กตั้งใจดูแลพี่</p>
+</div>
+
+<div class="photo">
+<img src="images.html/photo9.jpg" onclick="show(this.src)">
+<p>👩‍❤️‍👩 วันที่เราไปถ่ายรูปที่ตู้ครั้งแรกด้วยกัน</p>
+</div>
+
+<div class="photo">
+<img src="images.html/photo10.jpg" onclick="show(this.src)">
+<p>🍚 วันที่เด่กตั้งใจเตรียมของกินไว้ให้พี่</p>
+</div>
+
+</div>
+
+<button onclick="nextPage()">
+🎥 ไปดูวิดีโอของเรา
+</button>
+
+<div class="preview" id="preview" onclick="closePreview()">
+<img id="big">
+</div>
+
+<script>
+
+function show(src){
+
+document.getElementById("preview").style.display="flex";
+document.getElementById("big").src=src;
+
+}
+
+function closePreview(){
+
+document.getElementById("preview").style.display="none";
+
+}
+
+function nextPage(){
+
+window.location.href="video.html";
+
+}
+
+function heart(){
+
+let h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML="💖";
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.fontSize=(20+Math.random()*25)+"px";
+
+h.style.animationDuration=(4+Math.random()*5)+"s";
+
+document.body.appendChild(h);
+
+setTimeout(()=>{
+
+h.remove();
+
+},9000);
+
+}
+
+setInterval(heart,250);
+
+</script>
+
+</body>
+</html>

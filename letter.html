@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💌 จดหมายถึงเธอ</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Kanit',sans-serif;
+}
+
+body{
+
+background:linear-gradient(135deg,#ffe4ef,#fff3f8,#fff);
+
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+position:relative;
+
+}
+
+.container{
+
+text-align:center;
+z-index:5;
+
+}
+
+h1{
+
+color:#ff4f91;
+margin-bottom:20px;
+font-size:42px;
+
+}
+
+p{
+
+color:#777;
+margin-bottom:30px;
+font-size:20px;
+
+}
+
+.envelope{
+
+width:220px;
+height:150px;
+margin:auto;
+background:#ff80ab;
+position:relative;
+border-radius:0 0 12px 12px;
+cursor:pointer;
+transition:.5s;
+
+}
+
+.envelope::before{
+
+content:"";
+position:absolute;
+
+top:-75px;
+left:0;
+
+border-left:110px solid transparent;
+border-right:110px solid transparent;
+border-bottom:75px solid #ff5f96;
+
+transform-origin:bottom;
+
+transition:.6s;
+
+}
+
+.paper{
+
+position:absolute;
+
+left:15px;
+top:15px;
+
+width:190px;
+height:120px;
+
+background:white;
+
+border-radius:10px;
+
+padding:15px;
+
+font-size:16px;
+
+line-height:1.7;
+
+overflow:auto;
+
+transform:translateY(30px);
+
+opacity:0;
+
+transition:1s;
+
+}
+
+.open .paper{
+
+transform:translateY(-120px);
+
+opacity:1;
+
+}
+
+.open.envelope::before{
+
+transform:rotateX(180deg);
+
+}
+
+button{
+
+margin-top:180px;
+
+padding:15px 40px;
+
+border:none;
+
+border-radius:40px;
+
+background:#ff5c98;
+
+color:white;
+
+font-size:20px;
+
+cursor:pointer;
+
+display:none;
+
+}
+
+button:hover{
+
+background:#ff3f84;
+
+}
+
+.heart{
+
+position:absolute;
+color:#ff84b3;
+animation:float linear infinite;
+
+}
+
+@keyframes float{
+
+from{
+
+transform:translateY(110vh);
+
+}
+
+to{
+
+transform:translateY(-20vh);
+
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>💌 จดหมายถึงเธอ</h1>
+
+<p>กดที่ซองจดหมายเพื่อเปิดนะ 💕</p>
+
+<div class="envelope" id="mail">
+
+<div class="paper">
+
+ถึงคนที่พิเศษที่สุด 💕<br><br>
+
+ขอบคุณที่เข้ามาเปลี่ยนชีวิตธรรมดาของคนคนหนึ่ง
+ให้กลายเป็นชีวิตที่เต็มไปด้วยรอยยิ้ม ความอบอุ่น และความหมาย
+
+พี่ไม่รู้หรอกว่าพรุ่งนี้จะเกิดอะไรขึ้น
+แต่ทุกครั้งที่ตื่นมาแล้วมีเเฟนอยู่ตรงนี้
+พี่รู้สึกว่าตัวเองเป็นคนที่โชคดีที่สุดแล้ว
+
+ถ้าวันหนึ่งเราต้องแก่ไปด้วยกัน
+พี่อาจจะจำอะไรไม่ได้หลายอย่าง
+แต่พี่หวังว่าจะยังจำเด็กน้อยที่กล้าทักพี่มาในวันนั้นได้เสมอ
+ว่าครั้งหนึ่ง พี่เคยตกหลุมรักเด็กผู้หญิงคนเดิม
+ซ้ำแล้วซ้ำเล่า ในทุกวัน
+
+และถ้าความรักของเรามีวันสิ้นสุดจริง ๆ
+อยากให้เเฟนรู้ว่า
+หัวใจดวงนี้จะไม่มีวันเสียใจที่เลือกเเฟน
+
+เพราะการได้รักเเฟน
+คือของขวัญที่สวยงามที่สุดในชีวิตของพี่เลยนะค่ะ
+
+ไม่ว่าจะมีอีกกี่ฤดูกาลผ่านไป
+ไม่ว่าจะมีคนอีกกี่ล้านคนเดินเข้ามา
+ก็ไม่มีใครแทนที่เด็กน้อยคนนี้ของพี่ได้
+
+เพราะสำหรับพี่
+เเฟนไม่ใช่แค่ความรักของชีวิต
+แต่เเฟนคือ "บ้าน" ที่ทำให้หัวใจของพี่รู้สึกปลอดภัยเสมอ
+
+พี่รักหมาเด็กมากเลยนะค่ะ ช่วยอยู่แบบนี้กับพี่ไปนานๆนะค่ะ
+💝🌷
+
+</div>
+
+</div>
+
+<button id="nextBtn" onclick="nextPage()">
+
+📸 ไปดูความทรงจำของเรา
+
+</button>
+
+</div>
+
+<script>
+
+const mail=document.getElementById("mail");
+const btn=document.getElementById("nextBtn");
+
+mail.onclick=function(){
+
+mail.classList.add("open");
+
+btn.style.display="inline-block";
+
+}
+
+function nextPage(){
+
+window.location.href="memories.html";
+
+}
+
+function heart(){
+
+const h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML="💝";
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.fontSize=(18+Math.random()*25)+"px";
+
+h.style.animationDuration=(4+Math.random()*4)+"s";
+
+document.body.appendChild(h);
+
+setTimeout(()=>{
+
+h.remove();
+
+},8000);
+
+}
+
+setInterval(heart,250);
+
+</script>
+
+</body>
+</html>
